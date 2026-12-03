@@ -13,9 +13,9 @@ window.SITE = {
   registrationEndpoint: 'https://script.google.com/macros/s/AKfycbyTezIzBGNFneCagiFgZtL5fAQbLoBDUuvVOdKujHLredoAwWmNgd5M4eGqW5TG7cNk/exec',
   abstractsEndpoint: 'https://script.google.com/macros/s/AKfycbzz_SeOLPuG9lcthH1M00Gf7X32JaJyxZ3Q2whDIzTovXxA6VBHRjwcSNq46_Wkayw/exec',
 
-  // תמונת הפתיח (צילום הקמפוס). כרגע היא נטענת מאתר ה-Wix הישן.
-  // עדיף להוריד את הקובץ, להעלות אותו לתיקיית assets ולכתוב כאן למשל: 'assets/campus.jpg'
-  heroImage: 'https://static.wixstatic.com/media/cb6918_3c99887534a34532af3d7a283e09debb~mv2.png/v1/fill/w_980,h_653,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/cb6918_3c99887534a34532af3d7a283e09debb~mv2.png',
+  // תמונת הפתיח (צילום הקמפוס). הקובץ נמצא בתיקיית assets.
+  // כדי להחליף תמונה: מעלים קובץ חדש לתיקיית assets וכותבים כאן את הנתיב שלו.
+  heroImage: 'assets/campus.jpg',
 
   // קובץ PDF של הקול הקורא. מעלים את הקובץ לתיקיית assets וכותבים כאן, למשל: 'assets/kol-kore.pdf'
   callPdf: '',
