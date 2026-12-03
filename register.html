@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הרשמה | הכנס הישראלי למחקר ופיתוח טכנולוגיות מיגון</title>
+<meta name="description" content="הרשמה לכנס הישראלי למחקר ופיתוח טכנולוגיות מיגון, 15 במרץ 2027, הפקולטה להנדסת מכונות, הטכניון.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">דילוג לתוכן</a>
+
+<header class="masthead">
+  <div class="masthead__logos">
+    <img class="logo logo--technion" src="assets/logo-technion.png" alt="הטכניון – מכון טכנולוגי לישראל" width="175" height="60">
+    <img class="logo logo--mechanical" src="assets/logo-mechanical-engineering.png" alt="הפקולטה להנדסת מכונות" width="272" height="259">
+    <img class="logo logo--civil" src="assets/logo-civil-environmental.png" alt="הפקולטה להנדסה אזרחית וסביבתית" width="201" height="109">
+    <img class="logo logo--combat" src="assets/logo-combat-engineering.png" alt="חיל ההנדסה הקרבית" width="250" height="195">
+    <img class="logo logo--bgu" src="assets/logo-bgu.png" alt="אוניברסיטת בן־גוריון בנגב" width="447" height="447">
+  </div>
+</header>
+
+<nav class="topbar" aria-label="ניווט ראשי">
+  <div class="topbar__inner">
+    <a class="topbar__name" href="index.html">כנס טכנולוגיות מיגון</a>
+    <ul class="topbar__links">
+      <li class="topbar__wide"><a href="index.html#about">אודות</a></li>
+      <li><a href="index.html#call">קול קורא</a></li>
+      <li class="topbar__wide"><a href="index.html#committee">ועדה מארגנת</a></li>
+      <li><a href="index.html#venue">מיקום והגעה</a></li>
+      <li><a href="index.html#contact">צור קשר</a></li>
+      <li><a href="register.html" aria-current="page">הרשמה</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+<section class="pagehead">
+  <div class="wrap">
+    <h1>הרשמה לכנס</h1>
+    <p>15 במרץ 2027 · הפקולטה להנדסת מכונות, הטכניון</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap formpage">
+    <div class="formpage__main" data-form-host>
+
+      <div class="notice" data-form-offline hidden>
+        <h2>ההרשמה המקוונת תיפתח בקרוב</h2>
+        <p>לשאלות אפשר לכתוב אל <a href="#" data-contact-email dir="ltr"></a>.</p>
+      </div>
+
+      <form class="form form--light" data-form="registration" novalidate>
+
+        <div class="field">
+          <label for="rg-name">שם מלא</label>
+          <input id="rg-name" name="name" type="text" dir="auto" maxlength="120" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="rg-email">דוא״ל</label>
+          <input id="rg-email" name="email" type="email" dir="ltr" maxlength="200" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="rg-affiliation">מוסד / חברה</label>
+          <input id="rg-affiliation" name="affiliation" type="text" dir="auto" maxlength="200" autocomplete="organization" required>
+        </div>
+
+        <div class="form__row">
+          <div class="field field--optional">
+            <label for="rg-role">תפקיד</label>
+            <input id="rg-role" name="role" type="text" dir="auto" maxlength="120" autocomplete="organization-title">
+          </div>
+          <div class="field field--optional">
+            <label for="rg-phone">טלפון</label>
+            <input id="rg-phone" name="phone" type="tel" dir="ltr" maxlength="40" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="form__trap" aria-hidden="true">
+          <label for="rg-website">אין למלא שדה זה</label>
+          <input id="rg-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form__privacy">הפרטים נשלחים לוועדה המארגנת לצורך ארגון הכנס.</p>
+        <button class="btn btn--solid" type="submit" data-form-submit>הרשמה לכנס</button>
+        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="notice" data-form-done hidden>
+        <h2 tabindex="-1" data-form-done-title>ההרשמה נקלטה</h2>
+        <p>נתראה ב-15 במרץ 2027 באודיטוריום בניין דן קאהן, הפקולטה להנדסת מכונות, הטכניון.</p>
+        <dl>
+          <div><dt>שם</dt><dd data-done-field="name" dir="auto"></dd></div>
+          <div><dt>דוא״ל</dt><dd><span data-done-field="email" dir="ltr"></span></dd></div>
+        </dl>
+        <div class="notice__actions">
+          <a class="btn btn--solid" href="index.html#venue">איך מגיעים</a>
+          <a class="btn btn--line" href="submit.html">הגשת תקציר</a>
+          <button class="btn btn--line" type="button" data-form-again>רישום משתתף נוסף</button>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="formpage__aside" aria-labelledby="details-title">
+      <h2 id="details-title">פרטי הכנס</h2>
+      <ul class="aside-list">
+        <li><strong>מועד</strong>יום שני, 15 במרץ 2027</li>
+        <li><strong>מקום</strong>אודיטוריום, קומה 0, בניין דן קאהן, הפקולטה להנדסת מכונות, הטכניון, חיפה</li>
+        <li><strong>הגשת תקצירים</strong>עד 15 בינואר 2027. <a href="submit.html">להגשת תקציר</a></li>
+      </ul>
+      <p><a href="index.html#venue">מיקום והוראות הגעה</a></p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2027 הכנס הישראלי למחקר ופיתוח טכנולוגיות מיגון. כל הזכויות שמורות.</p>
+</footer>
+
+<script src="site-data.js"></script>
+<script src="forms.js"></script>
+</body>
+</html>

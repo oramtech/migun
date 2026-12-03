@@ -1,0 +1,756 @@
+/* ==========================================================================
+   הכנס הישראלי למחקר ופיתוח טכנולוגיות מיגון
+   צבעים: כחול־ירקרק עמוק, אפור בהיר, וזהב האור שעל הבטון באיור.
+   ========================================================================== */
+
+:root {
+  /* קבועים – זהים במצב בהיר ובמצב כהה */
+  --ink: #001F28;
+  --ink-deep: #00161D;
+  --gold: #F2A552;
+  --on-ink: #FFFFFF;
+  --on-ink-muted: #B9C9D1;
+
+  /* משתנים לפי מצב התצוגה */
+  --paper: #FFFFFF;
+  --tint: #F1F4F4;
+  --text: #12222B;
+  --muted: #4A5A64;
+  --rule: #D3DADD;
+  --accent: #B8480C;
+  --panel: #001F28;
+  --solid-bg: #001F28;
+  --solid-text: #FFFFFF;
+  --solid-hover: #0E3A49;
+  --field-border: #73838B;
+  --field-bg: #FFFFFF;
+  --danger: #B3261E;
+
+  --wrap: 1120px;
+  --gutter: 24px;
+  --font: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #05161C;
+    --tint: #0A2029;
+    --text: #E7EEF1;
+    --muted: #A7B6BF;
+    --rule: rgba(255, 255, 255, 0.16);
+    --accent: #F2A552;
+    --panel: #103240;
+    --solid-bg: #F2A552;
+    --solid-text: #001F28;
+    --solid-hover: #F7BC7C;
+    --field-border: rgba(255, 255, 255, 0.42);
+    --field-bg: rgba(255, 255, 255, 0.06);
+    --danger: #FFB4A6;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+[hidden] { display: none !important; }
+
+img { max-width: 100%; }
+
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, p, ul, address { margin: 0; }
+ul { padding: 0; list-style: none; }
+address { font-style: normal; }
+
+h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 0.9em;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: -60px;
+  z-index: 30;
+  padding: 10px 16px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- כפתורים ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1.5px solid transparent;
+  border-radius: 2px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.btn--accent { background: var(--gold); color: var(--ink); }
+.btn--accent:hover { background: #F7BC7C; }
+.btn--accent:disabled { opacity: 0.6; cursor: default; }
+.btn--outline { border-color: rgba(255, 255, 255, 0.6); color: var(--on-ink); }
+.btn--outline:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--on-ink); }
+.btn--soon {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--on-ink-muted);
+  font-weight: 500;
+  cursor: default;
+}
+.btn--solid { background: var(--solid-bg); color: var(--solid-text); }
+.btn--solid:hover { background: var(--solid-hover); }
+.btn--line { border-color: var(--text); color: var(--text); }
+.btn--line:hover { background: var(--text); color: var(--paper); }
+
+/* ---------- לוגואים בראש העמוד ---------- */
+
+.masthead {
+  /* תמיד לבן: ללוגואים יש רקע לבן */
+  background: #FFFFFF;
+}
+.masthead__logos {
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 14px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.masthead__logos img { display: block; width: auto; height: 40px; }
+.masthead__logos .logo--technion { height: 24px; }
+.masthead__logos .logo--mechanical { height: 42px; }
+.masthead__logos .logo--civil { height: 30px; }
+.masthead__logos .logo--combat { height: 40px; }
+.masthead__logos .logo--bgu { height: 40px; }
+
+@media (max-width: 359px) {
+  .masthead__logos .logo--technion { height: 20px; }
+  .masthead__logos .logo--mechanical { height: 36px; }
+  .masthead__logos .logo--civil { height: 26px; }
+  .masthead__logos .logo--combat { height: 34px; }
+  .masthead__logos .logo--bgu { height: 34px; }
+}
+
+@media (min-width: 720px) {
+  .masthead__logos { padding-block: 18px; gap: 24px; }
+  .masthead__logos .logo--technion { height: 46px; }
+  .masthead__logos .logo--mechanical { height: 78px; }
+  .masthead__logos .logo--civil { height: 54px; }
+  .masthead__logos .logo--combat { height: 72px; }
+  .masthead__logos .logo--bgu { height: 72px; }
+}
+
+/* ---------- סרגל ניווט ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.topbar__inner {
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.topbar__name {
+  display: none;
+  color: var(--on-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.topbar__links {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: 6px;
+}
+.topbar__wide { display: none; }
+.topbar__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  color: var(--on-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.topbar__links a:hover,
+.topbar__links a[aria-current="page"] { border-bottom-color: var(--gold); }
+
+@media (min-width: 800px) {
+  .topbar__name { display: block; }
+  .topbar__wide { display: list-item; }
+  .topbar__links { flex: none; gap: 22px; }
+  .topbar__links a { font-size: 1rem; }
+}
+
+/* ---------- פתיח ---------- */
+
+.hero {
+  background-color: var(--ink);
+  color: var(--on-ink);
+  display: flex;
+  align-items: flex-end;
+  min-height: 440px;
+}
+.hero--photo {
+  background-image:
+    linear-gradient(180deg, rgba(0, 31, 40, 0.45) 0%, rgba(0, 31, 40, 0.88) 100%),
+    var(--hero-image);
+  background-size: cover;
+  background-position: center;
+}
+.hero__content {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 72px var(--gutter) 48px;
+}
+.hero__title {
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+.hero__title span { display: block; }
+.hero__title .hero__title-strong { font-weight: 800; }
+.hero__when {
+  margin-top: 20px;
+  color: var(--gold);
+  font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+@media (min-width: 800px) {
+  .hero {
+    align-items: center;
+    min-height: min(74vh, 640px);
+  }
+  .hero--photo {
+    background-image:
+      linear-gradient(270deg, rgba(0, 31, 40, 0.94) 0%, rgba(0, 31, 40, 0.82) 40%, rgba(0, 31, 40, 0.28) 100%),
+      var(--hero-image);
+  }
+  .hero__content { padding-block: 80px; }
+}
+
+/* ---------- מקטעים ---------- */
+
+.section { padding-block: clamp(56px, 8vw, 104px); }
+.section--tint { background: var(--tint); }
+.section--ink { background: var(--ink); color: var(--on-ink); }
+.section--ink .eyebrow { color: var(--gold); }
+
+/* אודות */
+.about { display: grid; gap: 36px; }
+.about__text p:not(.eyebrow) { max-width: 62ch; }
+.about__text p:not(.eyebrow) + p { margin-top: 1em; }
+.about__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: right center;
+}
+
+@media (min-width: 900px) {
+  .about {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px;
+    align-items: center;
+  }
+}
+
+/* קול קורא */
+.call { display: grid; gap: 40px; }
+.call__main > h3 { margin-bottom: 8px; }
+.call__main > p { max-width: 62ch; margin-bottom: 36px; }
+
+.topics { border-bottom: 1px solid var(--rule); }
+.topics li {
+  position: relative;
+  padding: 14px 0;
+  padding-inline-start: 24px;
+  border-top: 1px solid var(--rule);
+  line-height: 1.55;
+}
+.topics li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(14px + 0.775em - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+
+.submit {
+  align-self: start;
+  background: var(--panel);
+  color: var(--on-ink);
+  padding: 32px;
+  border-radius: 2px;
+}
+.submit h3 { font-size: 1.375rem; font-weight: 800; }
+.submit__deadline {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+.submit__deadline span {
+  display: block;
+  color: var(--gold);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.submit__deadline strong {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.submit__how {
+  margin-top: 14px;
+  color: var(--on-ink-muted);
+}
+.submit__how a { color: var(--gold); }
+.submit .btn { width: 100%; margin-top: 20px; }
+.submit__pdf {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--on-ink);
+  font-weight: 500;
+}
+
+@media (min-width: 900px) {
+  .call {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 64px;
+  }
+}
+
+/* דוברים */
+.speakers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 36px 28px;
+}
+.speaker__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--tint);
+  overflow: hidden;
+}
+.speaker__photo::before,
+.speaker__photo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  background: var(--rule);
+  transform: translateX(-50%);
+}
+.speaker__photo::before {
+  top: 22%;
+  width: 22%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+.speaker__photo::after {
+  top: 62%;
+  width: 50%;
+  height: 60%;
+  border-radius: 50% 50% 0 0;
+}
+.speaker__photo img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.speaker__role {
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.speaker__name {
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.speaker__name--soon {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+
+.speakers-block:not([hidden]) + .speakers-block { margin-top: 72px; }
+
+.talks { border-bottom: 1px solid var(--rule); }
+.talk {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+}
+.talk__name { display: block; font-weight: 700; line-height: 1.4; }
+.talk__affiliation { display: block; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.talk__title { font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
+.talk__sector {
+  justify-self: start;
+  padding: 2px 10px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+@media (min-width: 800px) {
+  .talk {
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 132px;
+    gap: 32px;
+    align-items: start;
+  }
+  .talk__sector { justify-self: end; }
+}
+
+/* הוועדה המארגנת */
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 32px;
+}
+.people li {
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.people strong { display: block; font-size: 1.1875rem; font-weight: 700; line-height: 1.4; }
+.people span { display: block; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+
+/* מיקום והגעה */
+.venue { display: grid; gap: 40px; }
+.venue__address {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.venue__address strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 2px;
+}
+.venue__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.ways {
+  margin-top: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.way {
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.way h3 { margin-bottom: 4px; }
+.way p { color: var(--muted); max-width: 58ch; }
+
+.venue__map {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  min-height: 340px;
+}
+.venue__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  border: 0;
+}
+
+@media (min-width: 900px) {
+  .venue {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: stretch;
+  }
+}
+
+/* יצירת קשר */
+.contact { display: grid; gap: 40px; }
+.contact__lines {
+  display: grid;
+  gap: 8px;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.contact__lines a { color: var(--on-ink); }
+
+.form { display: grid; gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.field label::after { content: " *"; color: var(--gold); }
+.field--optional label::after { content: " (לא חובה)"; color: inherit; font-weight: 400; opacity: 0.75; }
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--on-ink);
+  font: inherit;
+  line-height: 1.5;
+}
+.field textarea { resize: vertical; min-height: 132px; }
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
+.form .btn { justify-self: start; min-width: 140px; }
+.form__status {
+  min-height: 1.7em;
+  color: var(--on-ink-muted);
+}
+.form__status--error { color: #FFB8A8; }
+
+@media (min-width: 900px) {
+  .contact {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+/* ---------- דפי הטפסים: הרשמה והגשת תקציר ---------- */
+
+.pagehead {
+  background: var(--ink);
+  color: var(--on-ink);
+  padding-block: clamp(40px, 6vw, 76px);
+}
+.pagehead h1 {
+  font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.pagehead p {
+  margin-top: 12px;
+  color: var(--gold);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.formpage { display: grid; gap: 48px; }
+.formpage__main { min-width: 0; }
+.formpage__lead { max-width: 60ch; margin-bottom: 32px; }
+
+.formpage__aside {
+  border-top: 2px solid var(--text);
+  padding-top: 20px;
+}
+.formpage__aside h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.aside-list { border-bottom: 1px solid var(--rule); }
+.aside-list li {
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.aside-list strong { display: block; font-weight: 700; }
+.formpage__aside p { margin-top: 16px; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
+
+@media (min-width: 900px) {
+  .formpage {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 72px;
+    align-items: start;
+  }
+}
+
+/* טופס על רקע בהיר */
+.form--light { max-width: 680px; }
+.form--light .field label::after { color: var(--accent); }
+.form--light .field--optional label::after { color: var(--muted); opacity: 1; }
+.form--light .field input,
+.form--light .field textarea {
+  border-color: var(--field-border);
+  background: var(--field-bg);
+  color: var(--text);
+}
+.form--light .field textarea { min-height: 280px; }
+.form--light .field [aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
+.form--light .form__status { color: var(--muted); }
+.form--light .form__status--error { color: var(--danger); font-weight: 500; }
+.form--light .btn { min-width: 200px; }
+
+.form__row { display: grid; gap: 18px; }
+@media (min-width: 640px) {
+  .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.field__hint,
+.field__error,
+.wordcount {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.field__hint { color: var(--muted); }
+.field__error { color: var(--danger); font-weight: 500; }
+.field__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.wordcount { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wordcount--over { color: var(--danger); font-weight: 700; }
+
+.form__privacy { font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
+
+/* שדה מלכודת לרובוטים: מוסתר מגולשים ומקוראי מסך */
+.form__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* הודעות מצב: טופס שעדיין לא נפתח, ואישור שליחה */
+.notice {
+  max-width: 680px;
+  padding: 28px;
+  background: var(--tint);
+  border: 1px solid var(--rule);
+}
+.notice h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.notice h2:focus { outline: none; }
+.notice p + p { margin-top: 10px; }
+.notice dl { margin: 18px 0 0; border-bottom: 1px solid var(--rule); }
+.notice dl div { padding: 10px 0; border-top: 1px solid var(--rule); }
+.notice dt { font-size: 0.875rem; font-weight: 700; color: var(--muted); line-height: 1.4; }
+.notice dd { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ---------- תחתית ---------- */
+
+.footer {
+  background: var(--ink-deep);
+  color: var(--on-ink-muted);
+  padding: 22px var(--gutter);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}

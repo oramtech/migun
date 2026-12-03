@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הגשת תקציר | הכנס הישראלי למחקר ופיתוח טכנולוגיות מיגון</title>
+<meta name="description" content="הגשת תקציר להרצאה בכנס הישראלי למחקר ופיתוח טכנולוגיות מיגון, 15 במרץ 2027, הטכניון. מועד אחרון להגשה: 15 בינואר 2027.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">דילוג לתוכן</a>
+
+<header class="masthead">
+  <div class="masthead__logos">
+    <img class="logo logo--technion" src="assets/logo-technion.png" alt="הטכניון – מכון טכנולוגי לישראל" width="175" height="60">
+    <img class="logo logo--mechanical" src="assets/logo-mechanical-engineering.png" alt="הפקולטה להנדסת מכונות" width="272" height="259">
+    <img class="logo logo--civil" src="assets/logo-civil-environmental.png" alt="הפקולטה להנדסה אזרחית וסביבתית" width="201" height="109">
+    <img class="logo logo--combat" src="assets/logo-combat-engineering.png" alt="חיל ההנדסה הקרבית" width="250" height="195">
+    <img class="logo logo--bgu" src="assets/logo-bgu.png" alt="אוניברסיטת בן־גוריון בנגב" width="447" height="447">
+  </div>
+</header>
+
+<nav class="topbar" aria-label="ניווט ראשי">
+  <div class="topbar__inner">
+    <a class="topbar__name" href="index.html">כנס טכנולוגיות מיגון</a>
+    <ul class="topbar__links">
+      <li class="topbar__wide"><a href="index.html#about">אודות</a></li>
+      <li><a href="index.html#call">קול קורא</a></li>
+      <li class="topbar__wide"><a href="index.html#committee">ועדה מארגנת</a></li>
+      <li><a href="index.html#venue">מיקום והגעה</a></li>
+      <li><a href="index.html#contact">צור קשר</a></li>
+      <li><a href="register.html">הרשמה</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+<section class="pagehead">
+  <div class="wrap">
+    <h1>הגשת תקציר</h1>
+    <p>מועד אחרון להגשה: 15 בינואר 2027</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap formpage">
+    <div class="formpage__main" data-form-host>
+
+      <div class="notice" data-form-offline hidden>
+        <h2>ההגשה המקוונת תיפתח בקרוב</h2>
+        <p>בינתיים אפשר לשלוח את התקציר בדוא״ל אל <a href="#" data-contact-email dir="ltr"></a>. יש לכלול כותרת, מחברים, שם המציג/ה, מוסד או חברה, ותקציר של עד 300 מילים.</p>
+      </div>
+
+      <form class="form form--light" data-form="abstract" novalidate>
+        <p class="formpage__lead">נשמח לקבל הצעות להרצאות מהתעשייה, מהאקדמיה וממערכת הביטחון, המציגות מחקר, פיתוח טכנולוגי או מקרה בוחן מתחום מיגון המבנים.</p>
+
+        <div class="field">
+          <label for="ab-title">כותרת ההרצאה</label>
+          <input id="ab-title" name="title" type="text" dir="auto" maxlength="300" required>
+        </div>
+
+        <div class="field">
+          <label for="ab-authors">מחברים</label>
+          <input id="ab-authors" name="authors" type="text" dir="auto" maxlength="600" required aria-describedby="ab-authors-hint">
+          <p class="field__hint" id="ab-authors-hint">שמות כל המחברים, מופרדים בפסיקים.</p>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="ab-presenter">שם המציג/ה</label>
+            <input id="ab-presenter" name="presenter" type="text" dir="auto" maxlength="120" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="ab-email">דוא״ל</label>
+            <input id="ab-email" name="email" type="email" dir="ltr" maxlength="200" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ab-affiliation">מוסד / חברה</label>
+          <input id="ab-affiliation" name="affiliation" type="text" dir="auto" maxlength="200" autocomplete="organization" required>
+        </div>
+
+        <div class="field">
+          <label for="ab-abstract">תקציר</label>
+          <textarea id="ab-abstract" name="abstract" dir="auto" rows="12" required data-word-limit="300" aria-describedby="ab-abstract-hint ab-abstract-count"></textarea>
+          <div class="field__meta">
+            <p class="field__hint" id="ab-abstract-hint">עד 300 מילים.</p>
+            <p class="wordcount" id="ab-abstract-count" data-word-count-for="abstract">0 מתוך 300 מילים</p>
+          </div>
+        </div>
+
+        <div class="form__trap" aria-hidden="true">
+          <label for="ab-website">אין למלא שדה זה</label>
+          <input id="ab-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form__privacy">הפרטים נשלחים לוועדה המארגנת לצורך ארגון הכנס.</p>
+        <button class="btn btn--solid" type="submit" data-form-submit>שליחת התקציר</button>
+        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="notice" data-form-done hidden>
+        <h2 tabindex="-1" data-form-done-title>התקציר נשלח</h2>
+        <p>קיבלנו את ההגשה. לשאלות או לתיקונים אפשר לכתוב אל <a href="#" data-contact-email dir="ltr"></a>.</p>
+        <dl>
+          <div><dt>כותרת</dt><dd data-done-field="title" dir="auto"></dd></div>
+          <div><dt>מציג/ה</dt><dd data-done-field="presenter" dir="auto"></dd></div>
+          <div><dt>דוא״ל</dt><dd><span data-done-field="email" dir="ltr"></span></dd></div>
+        </dl>
+        <div class="notice__actions">
+          <button class="btn btn--solid" type="button" data-form-again>הגשת תקציר נוסף</button>
+          <a class="btn btn--line" href="register.html">הרשמה לכנס</a>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="formpage__aside" aria-labelledby="topics-title">
+      <h2 id="topics-title">נושאים להרצאות</h2>
+      <ul class="aside-list">
+        <li>התפשטות גלי הדף בסביבה הבנויה והעומסים הפועלים על מבנים</li>
+        <li>תגובה דינמית של חומרי מיגון ורכיבי מבנה לעומסי הדף</li>
+        <li>שיטות ניסוי ומודלים חישוביים לחיזוי נזק ולהערכת יעילות המיגון</li>
+        <li>חיזוי פגיעות הדף בגוף האדם והשלכותיו על דרישות המיגון</li>
+        <li>מחקר וחיזוי בליסטיקה ופגיעות רסס</li>
+      </ul>
+      <p>הכנס יתקיים ב-15 במרץ 2027 בפקולטה להנדסת מכונות בטכניון. <a href="index.html#call">לקול הקורא המלא</a></p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2027 הכנס הישראלי למחקר ופיתוח טכנולוגיות מיגון. כל הזכויות שמורות.</p>
+</footer>
+
+<script src="site-data.js"></script>
+<script src="forms.js"></script>
+</body>
+</html>
