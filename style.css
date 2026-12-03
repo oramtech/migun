@@ -25,6 +25,8 @@
   --field-border: #73838B;
   --field-bg: #FFFFFF;
   --danger: #B3261E;
+  /* צבע מסגרת הפוקוס: כהה על רקע בהיר, זהב על רקע כהה */
+  --focus: #001F28;
 
   --wrap: 1120px;
   --gutter: 24px;
@@ -47,7 +49,22 @@
     --field-border: rgba(255, 255, 255, 0.42);
     --field-bg: rgba(255, 255, 255, 0.06);
     --danger: #FFB4A6;
+    --focus: #F2A552;
   }
+}
+
+/* אזורים שהרקע שלהם כהה תמיד */
+.topbar, .hero, .pagehead, .section--ink, .submit, .footer { --focus: #F2A552; }
+
+/* טקסט לקוראי מסך בלבד */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -75,7 +92,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -590,10 +607,11 @@ h3 {
 .field textarea { resize: vertical; min-height: 132px; }
 .field input:focus-visible,
 .field textarea:focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
-  border-color: var(--gold);
+  border-color: var(--focus);
 }
+.field [aria-invalid="true"] { border-color: #FFB8A8; border-width: 2px; }
 .form .btn { justify-self: start; min-width: 140px; }
 .form__status {
   min-height: 1.7em;
@@ -749,6 +767,23 @@ h3 {
   line-height: 1.6;
   text-align: center;
 }
+.footer a { color: var(--on-ink); }
+
+/* ---------- עמוד טקסט: הצהרת נגישות ---------- */
+
+.prose { max-width: calc(68ch + 2 * var(--gutter)); margin-inline: auto; }
+.prose h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 1.8em 0 0.5em;
+}
+.prose p + p { margin-top: 0.8em; }
+.prose ul {
+  margin-top: 0.6em;
+  padding-inline-start: 1.3em;
+  list-style: disc;
+}
+.prose li + li { margin-top: 0.4em; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

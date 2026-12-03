@@ -159,6 +159,14 @@
       status.classList.toggle('form__status--error', !!isError);
     }
 
+    all('[data-contact-form] input, [data-contact-form] textarea').forEach(function (field) {
+      field.addEventListener('input', function () {
+        if (field.getAttribute('aria-invalid') === 'true' && field.checkValidity()) {
+          field.removeAttribute('aria-invalid');
+        }
+      });
+    });
+
     if (!formEndpoint && contactEmail && submit) {
       submit.textContent = 'המשך לשליחה בדוא״ל';
     }
@@ -166,10 +174,25 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
 
-      if (!form.checkValidity()) {
-        say('נא למלא את כל השדות, כולל כתובת דוא״ל תקינה.', true);
-        var firstInvalid = form.querySelector(':invalid');
-        if (firstInvalid) { firstInvalid.focus(); }
+      /* מסמנים כל שדה שגוי ומציינים בהודעה אילו שדות יש לתקן */
+      var invalid = [];
+      ['name', 'email', 'subject', 'message'].forEach(function (key) {
+        var field = form.elements[key];
+        if (field.checkValidity()) {
+          field.removeAttribute('aria-invalid');
+        } else {
+          field.setAttribute('aria-invalid', 'true');
+          invalid.push(field);
+        }
+      });
+      if (invalid.length) {
+        var names = invalid.map(function (field) {
+          var label = form.querySelector('label[for="' + field.id + '"]');
+          var name = label ? label.textContent.trim() : field.name;
+          return field.value.trim() && field.type === 'email' ? name + ' (הכתובת אינה תקינה)' : name;
+        });
+        say('יש למלא או לתקן: ' + names.join(', ') + '.', true);
+        invalid[0].focus();
         return;
       }
 
